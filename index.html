@@ -59,7 +59,7 @@
   /* Hero — full-bleed photo with overlaid text */
   .hero { position: relative; height: 100vh; min-height: 640px; max-height: 920px; width: 100%; overflow: hidden; color: #fff; }
   .hero-img { position: absolute; inset: 0; z-index: 0; }
-  .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-img img, .hero-img video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .hero-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,5,0.45) 0%, rgba(10,8,5,0.12) 25%, rgba(10,8,5,0.15) 45%, rgba(10,8,5,0.75) 100%); }
   .hero-content { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding-bottom: 70px; }
   .hero-content .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: end; }
@@ -327,7 +327,12 @@
 </nav>
 
 <header class="hero" id="top">
-  <div class="hero-img"><img src="img/hero.jpg" alt="Classic New England white-shingle estate home with wraparound porch, trimmed hydrangeas and boxwood hedging on an immaculate lawn at golden hour"></div>
+  <div class="hero-img">
+    <video autoplay muted loop playsinline preload="metadata" poster="img/hero-poster.jpg" aria-label="Aerial drone footage pulling back over a sweeping estate garden with formal plantings and rolling countryside beyond">
+      <source src="img/hero.mp4" type="video/mp4">
+      <img src="img/hero.jpg" alt="Classic New England white-shingle estate home with wraparound porch, trimmed hydrangeas and boxwood hedging on an immaculate lawn at golden hour">
+    </video>
+  </div>
   <div class="hero-content">
     <div class="wrap">
       <div>
