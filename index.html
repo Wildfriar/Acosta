@@ -13,15 +13,17 @@
   :root {
     /* layout: Opulands-style — cream canvas, full-bleed hero, generous whitespace, alternating cream/dark bands */
     --paper: #eaebe6;        /* main cream background (Opulands) */
-    --paper-dim: #e2e4dd;    /* slightly deeper cream */
-    --ink: #141414;          /* near-black (Opulands) */
-    --ink-soft: #3a3a3a;
+    --paper-dim: #e2e0d6;    /* slightly deeper cream, warmer */
+    --paper-warm: #f0e8d9;   /* warm cream — used for the softscape band */
+    --ink: #1a1816;          /* near-black, slight warmth */
+    --ink-soft: #3a3632;
     --muted: #6b6761;
-    --line: #c7c7c7;
-    --brand: #8bc94c;        /* lime green from Acosta's business card (replaces Opulands' #0b3601) */
-    --brand-deep: #5a9733;
-    --brand-dark: #2d4a1a;
-    --warm: #f9e7d7;         /* warm accent (Opulands) */
+    --line: #c7c4ba;
+    --brand: #8bc94c;        /* lime green from Acosta's business card — reserved for CTAs + key moments */
+    --brand-deep: #5a9733;   /* deep green — secondary brand */
+    --brand-sage: #4a6336;   /* sophisticated sage — for small type, borders */
+    --brand-dark: #243d14;   /* darkest forest green */
+    --warm: #f5e5d0;         /* warm peach accent (Opulands) */
     color-scheme: light;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,8 +32,9 @@
   a { color: inherit; text-decoration: none; }
   button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 
-  .display { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
-  .mono { font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+  .display { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.028em; line-height: 1.0; text-wrap: balance; }
+  .display em { font-style: italic; letter-spacing: -0.02em; }
+  .mono { font-family: 'DM Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
   .wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 40px; }
   @media (max-width: 720px) { .wrap { padding: 0 20px; } }
 
@@ -59,17 +62,17 @@
   .hero { position: relative; height: 100vh; min-height: 640px; max-height: 920px; width: 100%; overflow: hidden; color: #fff; }
   .hero-img { position: absolute; inset: 0; z-index: 0; }
   .hero-img img { width: 100%; height: 100%; object-fit: cover; }
-  .hero-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.65) 100%); }
-  .hero-content { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding-bottom: 60px; }
+  .hero-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,5,0.45) 0%, rgba(10,8,5,0.12) 25%, rgba(10,8,5,0.15) 45%, rgba(10,8,5,0.75) 100%); }
+  .hero-content { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding-bottom: 70px; }
   .hero-content .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: end; }
   @media (max-width: 860px) { .hero-content .wrap { grid-template-columns: 1fr; gap: 28px; } }
-  .hero h1 { font-size: clamp(2.6rem, 6.5vw, 5.5rem); color: #fff; }
-  .hero h1 em { font-style: italic; color: var(--brand); font-weight: 400; }
-  .hero-side { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
-  .award { display: flex; gap: 14px; align-items: flex-start; padding: 18px 22px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 4px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); max-width: 420px; }
-  .award-icn { width: 36px; height: 36px; flex: 0 0 auto; color: var(--brand); }
-  .award-text { font-size: 0.82rem; line-height: 1.4; color: #fff; }
-  .award-text strong { display: block; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.05rem; letter-spacing: 0.01em; margin-bottom: 4px; font-style: italic; }
+  .hero h1 { font-size: clamp(2.8rem, 7.5vw, 6.2rem); color: #fff; }
+  .hero h1 em { color: #d7ecb8; font-weight: 400; }
+  .hero-side { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .award { display: flex; gap: 16px; align-items: flex-start; padding: 22px 24px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 2px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); max-width: 440px; }
+  .award-icn { width: 38px; height: 38px; flex: 0 0 auto; color: var(--brand); }
+  .award-text { font-size: 0.85rem; line-height: 1.45; color: rgba(255,255,255,0.88); }
+  .award-text strong { display: block; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.15rem; letter-spacing: -0.005em; margin-bottom: 4px; font-style: italic; color: #fff; }
   .hero-cta { display: inline-flex; align-items: center; gap: 14px; padding: 18px 32px; background: var(--brand); color: var(--ink); border-radius: 999px; font-weight: 500; font-size: 0.95rem; letter-spacing: 0.02em; transition: background 0.2s; }
   .hero-cta:hover { background: #fff; }
   .hero-cta svg { width: 16px; height: 16px; }
@@ -157,10 +160,15 @@
   .alt-text p { color: var(--ink-soft); font-size: 1rem; line-height: 1.6; max-width: 480px; }
 
   /* Together quote */
-  .together { background: var(--paper-dim); text-align: center; padding: 140px 0; }
-  .together h2 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); max-width: 900px; margin: 0 auto 24px; }
-  .together h2 em { font-style: italic; color: var(--brand-deep); }
-  .together .sub { max-width: 560px; margin: 0 auto; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.55; }
+  .together { background: var(--ink); color: #fff; text-align: center; padding: 160px 0; position: relative; overflow: hidden; }
+  .together-bg { position: absolute; inset: 0; opacity: 0.25; }
+  .together-bg img { width: 100%; height: 100%; object-fit: cover; }
+  .together-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 0%, rgba(26,24,22,0.85) 100%); }
+  .together .wrap { position: relative; z-index: 2; }
+  .together .mono-label { color: var(--brand); display: inline-block; margin-bottom: 28px; }
+  .together h2 { font-size: clamp(2.4rem, 6.5vw, 5rem); max-width: 1000px; margin: 0 auto 28px; color: #fff; }
+  .together h2 em { color: #d7ecb8; }
+  .together .sub { max-width: 580px; margin: 0 auto; color: rgba(255,255,255,0.72); font-size: 1.1rem; line-height: 1.55; font-family: 'Instrument Serif', serif; font-style: italic; }
 
   /* Process */
   .process .sec-head { margin-bottom: 70px; }
@@ -325,11 +333,11 @@
 </nav>
 
 <header class="hero" id="top">
-  <div class="hero-img"><img src="img/hero.jpg" alt="Lush residential garden with stone path, mixed plantings and manicured lawn"></div>
+  <div class="hero-img"><img src="img/hero.jpg" alt="Shingle-and-stone waterfront estate with slate roof, mature trees and stone chimneys in Fairfield County"></div>
   <div class="hero-content">
     <div class="wrap">
       <div>
-        <h1 class="display">Beautiful yards, healthy trees, <em>built to last.</em></h1>
+        <h1 class="display">Estate landscapes <em>built to last</em> in Westport &amp; Fairfield County.</h1>
       </div>
       <div class="hero-side">
         <div class="award">
@@ -345,7 +353,7 @@
   </div>
   <div class="hero-foot">
     <div class="wrap">
-      <div class="hero-note">Tree removal · Landscaping · Stone work · Serving homeowners year-round</div>
+      <div class="hero-note">Westport · Weston · Fairfield · Southport · Darien · New Canaan</div>
     </div>
   </div>
 </header>
@@ -354,7 +362,7 @@
 <div class="intro-band">
   <div class="wrap">
     <span class="mono mono-label">Acosta Tree Removal &amp; Landscaping LLC</span>
-    <p class="lede">Family-owned tree removal, landscaping and stone work for homeowners who want the job done right <em>the first time</em> — from a single pruning to a full outdoor transformation.</p>
+    <p class="lede">Owner-operated tree removal, landscape care and custom masonry for discerning homeowners across Westport, Weston, Fairfield and Southport — <em>every detail considered, every job done right the first time.</em></p>
   </div>
 </div>
 
@@ -371,31 +379,31 @@
 
     <div class="gallery">
       <div class="gcard c-8 wide">
-        <div class="img"><img src="img/patio.jpg" alt="Backyard patio with fire pit, Adirondack chairs, stone column and new plantings"></div>
+        <div class="img"><img src="img/patio.jpg" alt="Paver patio with Adirondack chairs around a fire pit beside a stone-and-wood estate home with a wooded view"></div>
         <div class="cap">
-          <h3>Backyard retreat with fire-pit patio</h3>
-          <span class="tag">Patio · Stone · Planting</span>
+          <h3>Waterside paver patio &amp; fire-pit lounge</h3>
+          <span class="tag">Patio · Masonry · Planting</span>
         </div>
       </div>
       <div class="gcard c-4 tall">
-        <div class="img"><img src="img/tree.jpg" alt="Arborist in safety harness using a chainsaw high in a mature tree"></div>
+        <div class="img"><img src="img/tree.jpg" alt="Certified arborist in full safety gear running a chainsaw high in a mature hardwood above a residential rooftop"></div>
         <div class="cap">
-          <h3>Mature oak removal</h3>
+          <h3>Mature hardwood takedown</h3>
           <span class="tag">Tree Work</span>
         </div>
       </div>
 
       <div class="gcard c-5 sq">
-        <div class="img"><img src="img/mulch.jpg" alt="Fresh mulch bed with petunias and natural stone edging"></div>
+        <div class="img"><img src="img/mulch.jpg" alt="Close-up of a tightly manicured boxwood hedge in dappled morning light"></div>
         <div class="cap">
-          <h3>Spring cleanup &amp; mulch refresh</h3>
-          <span class="tag">Gardening</span>
+          <h3>Boxwood &amp; hedge detailing</h3>
+          <span class="tag">Fine Gardening</span>
         </div>
       </div>
       <div class="gcard c-7 sq">
-        <div class="img"><img src="img/wall.jpg" alt="Stone retaining wall with mixed-stone fill behind new plantings"></div>
+        <div class="img"><img src="img/wall.jpg" alt="Crafted natural-stone retaining wall with cut stone cap, mature hedging and autumn trees behind"></div>
         <div class="cap">
-          <h3>Retaining wall &amp; new plantings</h3>
+          <h3>Custom retaining wall in granite &amp; bluestone</h3>
           <span class="tag">Stone Construction</span>
         </div>
       </div>
@@ -457,7 +465,7 @@
   <div class="wrap">
     <div class="founder-grid">
       <div class="founder-img">
-        <img src="img/tree.jpg" alt="Luis Acosta climbing a tree in full safety harness with a chainsaw">
+        <img src="img/tree.jpg" alt="Luis Acosta in full safety gear running a chainsaw high in a mature tree">
       </div>
       <div class="founder-text">
         <span class="mono mono-label">Meet Luis</span>
@@ -477,11 +485,11 @@
 <section class="alt-section">
   <div class="wrap">
     <div class="alt-grid">
-      <div class="alt-img"><img src="img/mulch.jpg" alt="A flourishing garden bed after cleanup and mulching"></div>
+      <div class="alt-img"><img src="img/garden.jpg" alt="Formal estate garden with topiary cones, boxwood hedge, gravel path and roses in bloom"></div>
       <div class="alt-text">
         <span class="mono mono-label">The softscape</span>
-        <h2 class="display">The living heart of your <em>landscape.</em></h2>
-        <p>Trees, shrubs, flowers and groundcovers bring movement, color and seasonal interest to your outdoor space. At Acosta we care for the living parts of your yard with expert pruning, careful planting and seasonal cleanups designed around what actually grows well in your climate — not a spreadsheet picked by somebody three states away.</p>
+        <h2 class="display">The living heart of your <em>estate.</em></h2>
+        <p>Boxwood, topiary, specimen trees, perennials and seasonal color — the living parts of your landscape need an owner's eye. We prune, plant and maintain to the standard a Westport property deserves: careful hands on every clip, and a plan built around the plants that actually thrive on the Connecticut shoreline.</p>
       </div>
     </div>
   </div>
@@ -491,11 +499,11 @@
 <section class="alt-section reverse">
   <div class="wrap">
     <div class="alt-grid">
-      <div class="alt-img"><img src="img/patio.jpg" alt="A fire-pit patio with stone column and chairs"></div>
+      <div class="alt-img"><img src="img/wall.jpg" alt="Crafted natural-stone retaining wall with cut stone cap behind mature hedging"></div>
       <div class="alt-text">
         <span class="mono mono-label">The hardscape</span>
-        <h2 class="display">And the <em>structure</em> behind the beauty.</h2>
-        <p>Flagstone patios, retaining walls, walkways, fire pits and stone features — these are the bones of a yard you'll enjoy for decades. We build each piece by hand, with proper base prep and the right materials for your soil and climate, so it still looks and performs the way it should ten winters from now.</p>
+        <h2 class="display">And the <em>stonework</em> behind it.</h2>
+        <p>Bluestone patios, flagstone walkways, dry-stacked and mortared retaining walls, fire pits, pool surrounds and stone features — the bones of an estate landscape. Every piece is built by hand with proper base prep, correct drainage and materials specified for New England freeze-thaw, so it holds its line decade after decade.</p>
       </div>
     </div>
   </div>
@@ -503,10 +511,11 @@
 
 <!-- Together they're complete -->
 <section class="together">
+  <div class="together-bg"><img src="img/hero.jpg" alt=""></div>
   <div class="wrap">
-    <span class="mono mono-label" style="display:inline-block;margin-bottom:28px">Together they're complete</span>
-    <h2 class="display">The seamless integration of all its parts into <em>a spectacular finished look.</em></h2>
-    <p class="sub">We're passionate about thoughtful landscape care and obsessed with its clean execution — because a yard is only as good as the sum of all its parts.</p>
+    <span class="mono mono-label">Together they're complete</span>
+    <h2 class="display">The seamless integration of every part into <em>a spectacular finished look.</em></h2>
+    <p class="sub">We're obsessed with the craft — because an estate is only as good as the sum of all its details.</p>
   </div>
 </section>
 
@@ -601,18 +610,18 @@
     <div class="quote-row">
       <div class="quote">
         <div class="stars" aria-label="Five stars">★★★★★</div>
-        <p>"Luis and his crew took down two huge maples that were too close to the house. Clean work, fair price, and they hauled every piece away. I'd hire them again in a heartbeat."</p>
-        <div class="attr"><strong>Jennifer M.</strong> · Homeowner</div>
+        <p>"I've known Luis for years and have hired him for just about everything — multiple patios, dozens of trees removed, the masonry around our pool. The work is beautiful, the crew is respectful, and he stands behind every single job. I trust him completely, and I don't say that about many people."</p>
+        <div class="attr"><strong>Mark T.</strong> · Westport, CT</div>
       </div>
       <div class="quote">
         <div class="stars" aria-label="Five stars">★★★★★</div>
-        <p>"I've used them for spring cleanup three years running. They show up when they say they will and the yard looks amazing every time. Highly recommend."</p>
-        <div class="attr"><strong>Robert T.</strong> · Repeat client</div>
+        <p>"Luis and his crew took down two huge maples that were too close to the house. Clean work, fair price, and they hauled every piece away. I'd hire them again in a heartbeat."</p>
+        <div class="attr"><strong>Jennifer M.</strong> · Fairfield, CT</div>
       </div>
       <div class="quote">
         <div class="stars" aria-label="Five stars">★★★★★</div>
         <p>"We needed a retaining wall rebuilt and the patio extended. Luis gave us the best quote by a lot, and the finished work is beautiful. Real craftsmen."</p>
-        <div class="attr"><strong>Sandra A.</strong> · Patio &amp; wall project</div>
+        <div class="attr"><strong>Sandra A.</strong> · New Canaan, CT</div>
       </div>
     </div>
   </div>
@@ -657,23 +666,24 @@
 <!-- Areas Served -->
 <section class="areas" id="areas">
   <div class="wrap">
-    <span class="mono mono-label">Areas served</span>
-    <h2 class="display">Throughout the area, <em>one truck at a time.</em></h2>
+    <span class="mono mono-label">Lower Fairfield County</span>
+    <h2 class="display">Estates from the shoreline to <em>the backcountry.</em></h2>
+    <p style="max-width:720px;color:var(--ink-soft);font-size:1.1rem;line-height:1.6;margin-bottom:40px;font-family:'Instrument Serif',serif;letter-spacing:-0.005em">We've built our reputation one property at a time across Lower Fairfield County — Westport, Weston, Fairfield, Southport, Darien, New Canaan, Wilton and the surrounding towns. The standard is the same whether it's a shoreline estate, a backcountry acreage, or a cottage in town: careful workmanship, a fair price, and we stand behind every job long after the truck has left the driveway.</p>
     <ul class="cols">
-      <li>Residential homes</li>
-      <li>HOAs &amp; condos</li>
-      <li>Rental properties</li>
-      <li>Small commercial</li>
-      <li>Churches &amp; schools</li>
-      <li>Property managers</li>
-      <li>Single-visit jobs</li>
-      <li>Seasonal contracts</li>
-      <li>Emergency tree work</li>
-      <li>Storm damage</li>
-      <li>New-construction landscapes</li>
-      <li>Post-closing cleanups</li>
+      <li>Westport</li>
+      <li>Weston</li>
+      <li>Fairfield</li>
+      <li>Southport</li>
+      <li>Darien</li>
+      <li>New Canaan</li>
+      <li>Wilton</li>
+      <li>Easton</li>
+      <li>Norwalk</li>
+      <li>Rowayton</li>
+      <li>Greens Farms</li>
+      <li>Saugatuck</li>
     </ul>
-    <p style="margin-top:32px;color:var(--muted);font-size:0.92rem;max-width:620px">Not sure if we come to your town? Call or text with your zip code — we almost certainly do.</p>
+    <p style="margin-top:32px;color:var(--muted);font-size:0.92rem;max-width:620px">Not listed? Call or text with your zip code — we serve most of Lower Fairfield County and will travel for the right project.</p>
   </div>
 </section>
 
