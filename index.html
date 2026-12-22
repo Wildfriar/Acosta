@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Acosta Tree Removal & Landscaping</title>
-<meta name="claude:search" content="Marketing site for Acosta Tree Removal & Landscaping LLC, a fully insured local tree and landscape service. Shows services, illustrated work samples, process, FAQs, and a contact form with the business phone and email. Brand colors are lime green and charcoal. Also called Acosta Landscaping.">
+<meta name="claude:search" content="Marketing site for Acosta Tree Removal & Landscaping LLC, a fully insured local tree and landscape service. Shows services, a work-photo gallery, process, FAQs, and a contact form with the business phone and email. Brand colors are lime green and charcoal. Also called Acosta Landscaping.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -22,7 +22,6 @@
     --brand-dark: #2d4a1a;
     --brand-glow: rgba(139, 201, 76, 0.18);
     --accent-dark: #1a1816;
-    --sky: #e8e4d6;
     color-scheme: light;
   }
 
@@ -35,7 +34,6 @@
   /* Typography */
   .display { font-family: 'Fraunces', serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; font-variation-settings: "opsz" 144; }
   .eyebrow { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
-  .body-lg { font-size: 1.1rem; line-height: 1.65; color: var(--ink-soft); }
 
   /* Shell */
   .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
@@ -76,8 +74,8 @@
   .btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 16px 20px; color: var(--ink); font-weight: 500; font-size: 0.95rem; }
   .btn-ghost:hover { color: var(--brand-deep); }
 
-  .hero-scene { margin-top: 70px; border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 7; background: linear-gradient(180deg, #e8e4d6 0%, #d4d0bf 100%); position: relative; }
-  .hero-scene svg { width: 100%; height: 100%; display: block; }
+  .hero-scene { margin-top: 70px; border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 9; background: #d4d0bf; position: relative; }
+  .hero-scene img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .hero-caption { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 18px; gap: 20px; flex-wrap: wrap; }
   .hero-caption .cap-main { font-family: 'Fraunces', serif; font-size: 1.05rem; color: var(--ink); max-width: 520px; font-style: italic; }
   .hero-caption .cap-meta { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -101,10 +99,10 @@
   .gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px; }
   .gcard { grid-column: span 6; position: relative; }
   .gcard.wide { grid-column: span 12; }
-  .gcard .img-wrap { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; position: relative; }
+  .gcard .img-wrap { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: #d8d4c8; position: relative; }
   .gcard.wide .img-wrap { aspect-ratio: 21 / 9; }
-  .gcard .img-wrap svg { width: 100%; height: 100%; display: block; transition: transform 1.2s ease; }
-  .gcard:hover .img-wrap svg { transform: scale(1.03); }
+  .gcard .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s ease; }
+  .gcard:hover .img-wrap img { transform: scale(1.03); }
   .gcard .label { margin-top: 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
   .gcard .label h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.15rem; color: var(--ink); }
   .gcard .label .tag { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
@@ -141,7 +139,7 @@
   .founder-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; }
   @media (max-width: 860px) { .founder-grid { grid-template-columns: 1fr; gap: 40px; } }
   .founder-img { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--brand-dark); position: relative; }
-  .founder-img svg { width: 100%; height: 100%; }
+  .founder-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .founder-text .eyebrow { margin-bottom: 20px; }
   .founder-text h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 28px; }
   .founder-text p { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.65; margin-bottom: 18px; max-width: 540px; }
@@ -260,9 +258,7 @@
     <!-- Logo: tree inside circle, matches the business card leaf-tree -->
     <symbol id="i-logo-tree" viewBox="0 0 48 48">
       <g fill="currentColor">
-        <!-- trunk -->
         <rect x="22.5" y="28" width="3" height="14" rx="1"/>
-        <!-- leaves bundle -->
         <path d="M24 4c-2.5 0-4.5 2-4.5 4.5 0 .9.3 1.7.7 2.4-1-.5-2.2-.6-3.3-.2-2.4.9-3.6 3.6-2.7 6s3.6 3.6 6 2.7l.3-.1v.5c0 2.5 2 4.5 4.5 4.5s4.5-2 4.5-4.5v-.5c.1 0 .2.1.3.1 2.4.9 5.1-.3 6-2.7s-.3-5.1-2.7-6c-1.1-.4-2.3-.3-3.3.2.4-.7.7-1.5.7-2.4C28.5 6 26.5 4 24 4z"/>
       </g>
     </symbol>
@@ -314,106 +310,8 @@
       </a>
     </div>
 
-    <div class="hero-scene" aria-label="Illustrated landscape scene with house, mature trees and gardens">
-      <svg viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stop-color="#eee8d5"/>
-            <stop offset="1" stop-color="#d9d3bf"/>
-          </linearGradient>
-          <linearGradient id="hill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stop-color="#7fa63f"/>
-            <stop offset="1" stop-color="#5a7d2b"/>
-          </linearGradient>
-          <linearGradient id="hill2" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stop-color="#5a9733"/>
-            <stop offset="1" stop-color="#3c6b20"/>
-          </linearGradient>
-          <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stop-color="#f5efd8"/>
-            <stop offset="0.6" stop-color="rgba(245,239,216,0.6)"/>
-            <stop offset="1" stop-color="rgba(245,239,216,0)"/>
-          </radialGradient>
-        </defs>
-        <!-- sky -->
-        <rect width="1400" height="420" fill="url(#sky)"/>
-        <!-- sun glow -->
-        <circle cx="1120" cy="200" r="180" fill="url(#sun)"/>
-        <circle cx="1120" cy="200" r="48" fill="#f2ead0"/>
-
-        <!-- distant hills -->
-        <path d="M0 360 Q 200 300 400 330 T 800 340 T 1400 330 L 1400 420 L 0 420 Z" fill="#a8b88a" opacity="0.6"/>
-        <!-- mid hills -->
-        <path d="M0 400 Q 280 340 560 380 T 1120 390 T 1400 380 L 1400 500 L 0 500 Z" fill="url(#hill)"/>
-
-        <!-- house -->
-        <g transform="translate(500,330)">
-          <rect x="0" y="40" width="220" height="110" fill="#e6ddc4" stroke="#8c836b" stroke-width="1.5"/>
-          <polygon points="-10,40 230,40 180,-10 40,-10" fill="#3d3530"/>
-          <rect x="30" y="80" width="40" height="40" fill="#8bc94c" opacity="0.6"/>
-          <rect x="30" y="80" width="40" height="40" fill="none" stroke="#3d3530" stroke-width="1.5"/>
-          <line x1="50" y1="80" x2="50" y2="120" stroke="#3d3530" stroke-width="1"/>
-          <line x1="30" y1="100" x2="70" y2="100" stroke="#3d3530" stroke-width="1"/>
-          <rect x="95" y="100" width="40" height="50" fill="#5a4a3a"/>
-          <circle cx="128" cy="125" r="2" fill="#f5efd8"/>
-          <rect x="155" y="80" width="40" height="40" fill="#8bc94c" opacity="0.6"/>
-          <rect x="155" y="80" width="40" height="40" fill="none" stroke="#3d3530" stroke-width="1.5"/>
-          <line x1="175" y1="80" x2="175" y2="120" stroke="#3d3530" stroke-width="1"/>
-          <line x1="155" y1="100" x2="195" y2="100" stroke="#3d3530" stroke-width="1"/>
-          <!-- chimney -->
-          <rect x="140" y="-30" width="22" height="30" fill="#5a4a3a"/>
-        </g>
-
-        <!-- large tree left -->
-        <g transform="translate(220,220)">
-          <rect x="60" y="180" width="18" height="90" fill="#3d2e22"/>
-          <circle cx="70" cy="140" r="90" fill="#3c6b20"/>
-          <circle cx="40" cy="165" r="55" fill="#5a9733"/>
-          <circle cx="110" cy="170" r="60" fill="#5a9733"/>
-          <circle cx="75" cy="100" r="60" fill="#7fa63f"/>
-          <circle cx="110" cy="140" r="45" fill="#7fa63f"/>
-          <circle cx="40" cy="120" r="40" fill="#7fa63f"/>
-        </g>
-
-        <!-- small tree right -->
-        <g transform="translate(900,300)">
-          <rect x="30" y="100" width="10" height="60" fill="#3d2e22"/>
-          <circle cx="35" cy="80" r="50" fill="#3c6b20"/>
-          <circle cx="20" cy="90" r="30" fill="#5a9733"/>
-          <circle cx="55" cy="90" r="32" fill="#5a9733"/>
-          <circle cx="40" cy="55" r="32" fill="#7fa63f"/>
-        </g>
-
-        <!-- shrubs cluster -->
-        <g transform="translate(760,440)">
-          <ellipse cx="0" cy="0" rx="40" ry="18" fill="#3c6b20"/>
-          <ellipse cx="50" cy="-5" rx="30" ry="15" fill="#5a9733"/>
-          <ellipse cx="-30" cy="-6" rx="25" ry="12" fill="#5a9733"/>
-        </g>
-
-        <!-- stone path -->
-        <g>
-          <ellipse cx="640" cy="490" rx="32" ry="12" fill="#c7c0ad" stroke="#8c836b" stroke-width="1"/>
-          <ellipse cx="710" cy="500" rx="30" ry="11" fill="#c7c0ad" stroke="#8c836b" stroke-width="1"/>
-          <ellipse cx="780" cy="510" rx="34" ry="12" fill="#c7c0ad" stroke="#8c836b" stroke-width="1"/>
-          <ellipse cx="850" cy="520" rx="32" ry="12" fill="#c7c0ad" stroke="#8c836b" stroke-width="1"/>
-          <ellipse cx="570" cy="483" rx="28" ry="10" fill="#c7c0ad" stroke="#8c836b" stroke-width="1"/>
-          <ellipse cx="500" cy="478" rx="26" ry="9" fill="#c7c0ad" stroke="#8c836b" stroke-width="1"/>
-        </g>
-
-        <!-- front hills -->
-        <path d="M0 500 Q 280 460 560 490 T 1120 500 T 1400 490 L 1400 600 L 0 600 Z" fill="url(#hill2)"/>
-
-        <!-- foreground grass tufts -->
-        <g fill="#7fa63f" opacity="0.8">
-          <path d="M60 560 l3 -16 l5 16 z"/>
-          <path d="M100 575 l3 -14 l5 14 z"/>
-          <path d="M140 565 l3 -17 l5 17 z"/>
-          <path d="M1240 570 l3 -15 l5 15 z"/>
-          <path d="M1290 580 l3 -13 l5 13 z"/>
-          <path d="M1340 572 l3 -16 l5 16 z"/>
-        </g>
-      </svg>
+    <div class="hero-scene">
+      <img src="img/hero.jpg" alt="Mature residential garden with stone path, mixed plantings and manicured lawn">
     </div>
     <div class="hero-caption">
       <div class="cap-main">Full-service tree care and landscape craftsmanship for every season — from spring cleanup to winter snow removal.</div>
@@ -445,247 +343,53 @@
 
     <div class="gallery">
 
-      <!-- Wide: patio -->
       <div class="gcard wide">
         <div class="img-wrap">
-          <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="g-sky1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8e2cd"/><stop offset="1" stop-color="#d5cfb8"/></linearGradient>
-            </defs>
-            <rect width="1200" height="500" fill="url(#g-sky1)"/>
-            <!-- backyard trees -->
-            <g>
-              <circle cx="120" cy="200" r="90" fill="#3c6b20"/>
-              <circle cx="180" cy="220" r="80" fill="#5a9733"/>
-              <circle cx="80" cy="240" r="70" fill="#7fa63f"/>
-              <circle cx="1080" cy="180" r="100" fill="#3c6b20"/>
-              <circle cx="1020" cy="230" r="75" fill="#5a9733"/>
-              <circle cx="1140" cy="220" r="80" fill="#7fa63f"/>
-            </g>
-            <!-- house wall -->
-            <rect x="0" y="100" width="1200" height="200" fill="none"/>
-            <!-- pergola -->
-            <g transform="translate(450,100)">
-              <rect x="0" y="0" width="300" height="12" fill="#5a4a3a"/>
-              <rect x="0" y="0" width="12" height="160" fill="#5a4a3a"/>
-              <rect x="288" y="0" width="12" height="160" fill="#5a4a3a"/>
-              <g fill="#6a5a46">
-                <rect x="20" y="20" width="260" height="6"/>
-                <rect x="20" y="40" width="260" height="6"/>
-                <rect x="20" y="60" width="260" height="6"/>
-                <rect x="20" y="80" width="260" height="6"/>
-              </g>
-              <!-- hanging plants -->
-              <circle cx="80" cy="100" r="18" fill="#5a9733"/>
-              <circle cx="220" cy="100" r="18" fill="#5a9733"/>
-            </g>
-            <!-- patio ground -->
-            <rect x="0" y="300" width="1200" height="200" fill="#c7c0ad"/>
-            <!-- flagstones -->
-            <g fill="#a8a088" stroke="#8c836b" stroke-width="1.5">
-              <path d="M100 330 L 280 330 L 310 400 L 240 460 L 80 440 L 60 380 Z"/>
-              <path d="M310 330 L 530 330 L 560 410 L 480 470 L 320 450 L 320 400 Z"/>
-              <path d="M560 330 L 780 330 L 820 400 L 750 470 L 570 450 L 580 400 Z"/>
-              <path d="M820 330 L 1000 330 L 1030 410 L 950 460 L 820 450 Z"/>
-              <path d="M1030 330 L 1200 330 L 1200 470 L 1050 460 Z"/>
-            </g>
-            <!-- planters -->
-            <g>
-              <rect x="80" y="280" width="60" height="50" fill="#5a4a3a"/>
-              <circle cx="90" cy="275" r="15" fill="#5a9733"/>
-              <circle cx="110" cy="265" r="18" fill="#7fa63f"/>
-              <circle cx="130" cy="275" r="15" fill="#5a9733"/>
-              <rect x="1060" y="280" width="60" height="50" fill="#5a4a3a"/>
-              <circle cx="1070" cy="275" r="15" fill="#5a9733"/>
-              <circle cx="1090" cy="265" r="18" fill="#7fa63f"/>
-              <circle cx="1110" cy="275" r="15" fill="#5a9733"/>
-            </g>
-            <!-- bench under pergola -->
-            <rect x="490" y="235" width="220" height="12" fill="#3d2e22"/>
-            <rect x="498" y="245" width="8" height="30" fill="#3d2e22"/>
-            <rect x="694" y="245" width="8" height="30" fill="#3d2e22"/>
-            <!-- grass side -->
-            <path d="M0 300 L 100 290 L 100 500 L 0 500 Z" fill="#7fa63f"/>
-            <path d="M1200 300 L 1100 290 L 1100 500 L 1200 500 Z" fill="#7fa63f"/>
-          </svg>
+          <img src="img/patio.jpg" alt="Backyard patio with fire pit, Adirondack chairs, stone column and new plantings">
         </div>
         <div class="label">
-          <h3>Backyard transformation with flagstone patio</h3>
-          <span class="tag">Patio · Stone Work · Planting</span>
+          <h3>Backyard retreat with fire-pit patio</h3>
+          <span class="tag">Patio · Stone · Planting</span>
         </div>
       </div>
 
-      <!-- Tree removal -->
       <div class="gcard">
         <div class="img-wrap">
-          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="g-sky2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e5dfc8"/><stop offset="1" stop-color="#c9c2a9"/></linearGradient>
-            </defs>
-            <rect width="800" height="600" fill="url(#g-sky2)"/>
-            <!-- bg trees -->
-            <circle cx="120" cy="300" r="120" fill="#3c6b20" opacity="0.7"/>
-            <circle cx="680" cy="340" r="100" fill="#3c6b20" opacity="0.7"/>
-            <!-- ground -->
-            <rect y="480" width="800" height="120" fill="#5a9733"/>
-            <!-- stump -->
-            <ellipse cx="380" cy="480" rx="80" ry="18" fill="#5a4a3a"/>
-            <ellipse cx="380" cy="470" rx="80" ry="18" fill="#8a7762"/>
-            <g stroke="#5a4a3a" stroke-width="1.5" fill="none">
-              <circle cx="380" cy="470" r="60"/>
-              <circle cx="380" cy="470" r="40"/>
-              <circle cx="380" cy="470" r="20"/>
-            </g>
-            <!-- fallen trunk sections -->
-            <g>
-              <ellipse cx="500" cy="500" rx="60" ry="22" fill="#8a7762" stroke="#5a4a3a" stroke-width="1.5"/>
-              <ellipse cx="500" cy="500" rx="55" ry="18" fill="none" stroke="#5a4a3a" stroke-width="1"/>
-              <ellipse cx="580" cy="520" rx="55" ry="20" fill="#8a7762" stroke="#5a4a3a" stroke-width="1.5"/>
-              <ellipse cx="580" cy="520" rx="48" ry="16" fill="none" stroke="#5a4a3a" stroke-width="1"/>
-            </g>
-            <!-- worker silhouette -->
-            <g transform="translate(220,340)" fill="#2d4a1a">
-              <circle cx="20" cy="30" r="14"/>
-              <rect x="10" y="44" width="20" height="46" rx="4"/>
-              <rect x="12" y="90" width="7" height="40"/>
-              <rect x="22" y="90" width="7" height="40"/>
-              <!-- hard hat -->
-              <path d="M6 30 Q 20 14 34 30 L 32 32 L 8 32 Z" fill="#8bc94c"/>
-              <!-- arm with saw -->
-              <rect x="32" y="56" width="26" height="8" rx="2" transform="rotate(-20 32 56)"/>
-            </g>
-            <!-- wood chips -->
-            <g fill="#8a7762">
-              <circle cx="300" cy="500" r="5"/>
-              <circle cx="320" cy="510" r="4"/>
-              <circle cx="460" cy="490" r="5"/>
-              <circle cx="470" cy="470" r="3"/>
-              <circle cx="340" cy="520" r="4"/>
-            </g>
-          </svg>
+          <img src="img/mulch.jpg" alt="Garden bed with fresh mulch, petunias and natural stone edging">
         </div>
         <div class="label">
-          <h3>Mature oak removal, Maple Street</h3>
-          <span class="tag">Tree Removal</span>
-        </div>
-      </div>
-
-      <!-- Mulch bed -->
-      <div class="gcard">
-        <div class="img-wrap">
-          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="g-sky3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ebe5cf"/><stop offset="1" stop-color="#d5cdb0"/></linearGradient>
-              <pattern id="mulch" width="12" height="8" patternUnits="userSpaceOnUse">
-                <rect width="12" height="8" fill="#5a3a22"/>
-                <ellipse cx="3" cy="4" rx="2" ry="1" fill="#7a5a38"/>
-                <ellipse cx="9" cy="3" rx="2.5" ry="1.2" fill="#3d2e1a"/>
-              </pattern>
-            </defs>
-            <rect width="800" height="600" fill="url(#g-sky3)"/>
-            <!-- lawn -->
-            <rect y="420" width="800" height="180" fill="#7fa63f"/>
-            <!-- bed border -->
-            <path d="M0 460 Q 200 410 400 440 T 800 430 L 800 600 L 0 600 Z" fill="url(#mulch)"/>
-            <!-- shrubs -->
-            <g>
-              <ellipse cx="150" cy="430" rx="80" ry="55" fill="#3c6b20"/>
-              <ellipse cx="200" cy="420" rx="60" ry="40" fill="#5a9733"/>
-              <ellipse cx="120" cy="430" rx="40" ry="30" fill="#7fa63f"/>
-
-              <ellipse cx="400" cy="440" rx="70" ry="45" fill="#3c6b20"/>
-              <ellipse cx="420" cy="430" rx="50" ry="35" fill="#5a9733"/>
-
-              <ellipse cx="640" cy="430" rx="90" ry="60" fill="#3c6b20"/>
-              <ellipse cx="620" cy="420" rx="60" ry="42" fill="#5a9733"/>
-              <ellipse cx="680" cy="440" rx="45" ry="30" fill="#7fa63f"/>
-            </g>
-            <!-- flowers -->
-            <g>
-              <circle cx="300" cy="490" r="8" fill="#e8d84c"/>
-              <circle cx="320" cy="500" r="7" fill="#e85c4c"/>
-              <circle cx="340" cy="495" r="8" fill="#e8d84c"/>
-              <circle cx="500" cy="500" r="7" fill="#e85c4c"/>
-              <circle cx="520" cy="490" r="8" fill="#e8d84c"/>
-              <circle cx="540" cy="505" r="7" fill="#c84ce8"/>
-            </g>
-            <!-- edging stones -->
-            <g fill="#a8a088" stroke="#8c836b" stroke-width="1">
-              <ellipse cx="60" cy="470" rx="22" ry="8"/>
-              <ellipse cx="150" cy="480" rx="26" ry="8"/>
-              <ellipse cx="260" cy="465" rx="24" ry="8"/>
-              <ellipse cx="370" cy="470" rx="26" ry="8"/>
-              <ellipse cx="480" cy="480" rx="24" ry="8"/>
-              <ellipse cx="590" cy="470" rx="26" ry="8"/>
-              <ellipse cx="700" cy="465" rx="22" ry="8"/>
-            </g>
-          </svg>
-        </div>
-        <div class="label">
-          <h3>Spring cleanup and full mulch refresh</h3>
+          <h3>Spring cleanup and mulch refresh</h3>
           <span class="tag">Gardening · Mulching</span>
         </div>
       </div>
 
-      <!-- Retaining wall -->
       <div class="gcard">
         <div class="img-wrap">
-          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="g-sky4" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e5dfc8"/><stop offset="1" stop-color="#c9c2a9"/></linearGradient>
-            </defs>
-            <rect width="800" height="600" fill="url(#g-sky4)"/>
-            <!-- bg trees -->
-            <circle cx="100" cy="200" r="100" fill="#5a9733" opacity="0.8"/>
-            <circle cx="700" cy="220" r="110" fill="#5a9733" opacity="0.8"/>
-            <!-- upper tier planting -->
-            <rect y="280" width="800" height="100" fill="#7fa63f"/>
-            <!-- plants on top of wall -->
-            <g>
-              <ellipse cx="120" cy="280" rx="40" ry="20" fill="#5a9733"/>
-              <ellipse cx="280" cy="285" rx="50" ry="25" fill="#3c6b20"/>
-              <ellipse cx="460" cy="278" rx="45" ry="22" fill="#5a9733"/>
-              <ellipse cx="650" cy="282" rx="55" ry="26" fill="#3c6b20"/>
-            </g>
-            <!-- stone wall -->
-            <g>
-              <rect x="0" y="380" width="800" height="140" fill="#9a9280"/>
-              <!-- stones layers -->
-              <g stroke="#6a6250" stroke-width="2" fill="#b0a890">
-                <!-- row 1 -->
-                <rect x="0" y="380" width="120" height="40"/>
-                <rect x="120" y="380" width="160" height="40"/>
-                <rect x="280" y="380" width="140" height="40"/>
-                <rect x="420" y="380" width="180" height="40"/>
-                <rect x="600" y="380" width="200" height="40"/>
-                <!-- row 2 -->
-                <rect x="0" y="420" width="90" height="38" fill="#a8a088"/>
-                <rect x="90" y="420" width="170" height="38" fill="#a8a088"/>
-                <rect x="260" y="420" width="130" height="38" fill="#a8a088"/>
-                <rect x="390" y="420" width="190" height="38" fill="#a8a088"/>
-                <rect x="580" y="420" width="140" height="38" fill="#a8a088"/>
-                <rect x="720" y="420" width="80" height="38" fill="#a8a088"/>
-                <!-- row 3 -->
-                <rect x="0" y="458" width="150" height="38"/>
-                <rect x="150" y="458" width="140" height="38"/>
-                <rect x="290" y="458" width="180" height="38"/>
-                <rect x="470" y="458" width="150" height="38"/>
-                <rect x="620" y="458" width="180" height="38"/>
-                <!-- row 4 -->
-                <rect x="0" y="496" width="110" height="38" fill="#a8a088"/>
-                <rect x="110" y="496" width="170" height="38" fill="#a8a088"/>
-                <rect x="280" y="496" width="140" height="38" fill="#a8a088"/>
-                <rect x="420" y="496" width="200" height="38" fill="#a8a088"/>
-                <rect x="620" y="496" width="180" height="38" fill="#a8a088"/>
-              </g>
-            </g>
-            <!-- lower lawn -->
-            <rect y="534" width="800" height="66" fill="#5a9733"/>
-          </svg>
+          <img src="img/wall.jpg" alt="Stone retaining wall with mixed-stone fill behind new plantings">
         </div>
         <div class="label">
-          <h3>Retaining wall and new planting beds</h3>
+          <h3>Retaining wall and new planting bed</h3>
           <span class="tag">Stone Wall Construction</span>
+        </div>
+      </div>
+
+      <div class="gcard">
+        <div class="img-wrap">
+          <img src="img/lawn.jpg" alt="Two-man crew mowing and edging a residential lawn next to a manicured hedge">
+        </div>
+        <div class="label">
+          <h3>Weekly lawn &amp; hedge maintenance</h3>
+          <span class="tag">Lawn Care · Pruning</span>
+        </div>
+      </div>
+
+      <div class="gcard">
+        <div class="img-wrap">
+          <img src="img/snow.jpg" alt="Snowplow clearing a snow-covered driveway during a storm">
+        </div>
+        <div class="label">
+          <h3>Winter plowing &amp; driveway clearing</h3>
+          <span class="tag">Snow Removal</span>
         </div>
       </div>
 
@@ -786,52 +490,8 @@
 <section id="founder" class="founder">
   <div class="wrap">
     <div class="founder-grid">
-      <div class="founder-img" aria-label="Illustrated portrait of Luis Acosta at work in a landscape">
-        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="port-bg" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stop-color="#2d4a1a"/>
-              <stop offset="1" stop-color="#1a3010"/>
-            </linearGradient>
-          </defs>
-          <rect width="400" height="500" fill="url(#port-bg)"/>
-          <!-- leaves top -->
-          <g fill="#5a9733" opacity="0.5">
-            <ellipse cx="60" cy="60" rx="50" ry="22" transform="rotate(-20 60 60)"/>
-            <ellipse cx="320" cy="50" rx="55" ry="20" transform="rotate(25 320 50)"/>
-            <ellipse cx="380" cy="130" rx="40" ry="18" transform="rotate(60 380 130)"/>
-            <ellipse cx="30" cy="150" rx="40" ry="18" transform="rotate(-50 30 150)"/>
-          </g>
-          <g fill="#7fa63f" opacity="0.35">
-            <ellipse cx="100" cy="100" rx="45" ry="18" transform="rotate(10 100 100)"/>
-            <ellipse cx="280" cy="90" rx="50" ry="20" transform="rotate(-15 280 90)"/>
-          </g>
-          <!-- figure silhouette -->
-          <g transform="translate(200,500)" fill="#141210">
-            <!-- shadow on ground -->
-            <ellipse cx="0" cy="-5" rx="100" ry="10" fill="#0e1a07" opacity="0.7"/>
-            <!-- body -->
-            <path d="M -70 -10 Q -70 -180 -40 -220 Q -20 -240 0 -240 Q 20 -240 40 -220 Q 70 -180 70 -10 Z" fill="#1a2a12"/>
-            <!-- neck -->
-            <rect x="-14" y="-262" width="28" height="30" fill="#1a2a12"/>
-            <!-- head -->
-            <ellipse cx="0" cy="-290" rx="38" ry="44" fill="#1a2a12"/>
-            <!-- cap -->
-            <path d="M -42 -300 Q 0 -340 42 -300 L 42 -290 L -42 -290 Z" fill="#8bc94c"/>
-            <rect x="-42" y="-292" width="84" height="8" fill="#5a9733"/>
-            <!-- cap brim -->
-            <path d="M -48 -288 L 10 -288 L 20 -282 L -48 -282 Z" fill="#5a9733"/>
-          </g>
-          <!-- bottom foliage -->
-          <g fill="#3c6b20">
-            <ellipse cx="20" cy="470" rx="80" ry="30"/>
-            <ellipse cx="380" cy="475" rx="90" ry="35"/>
-          </g>
-          <g fill="#5a9733" opacity="0.8">
-            <ellipse cx="60" cy="465" rx="40" ry="18"/>
-            <ellipse cx="340" cy="470" rx="45" ry="20"/>
-          </g>
-        </svg>
+      <div class="founder-img">
+        <img src="img/tree.jpg" alt="Arborist in a hard hat and safety harness, using a chainsaw high in a mature tree">
       </div>
       <div class="founder-text">
         <div class="eyebrow">Meet Luis</div>
