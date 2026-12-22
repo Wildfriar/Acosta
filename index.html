@@ -42,12 +42,10 @@
   .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 20px 0; mix-blend-mode: normal; transition: background 0.3s; }
   .nav.is-scrolled { background: rgba(234, 235, 230, 0.92); backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); }
   .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .logo { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+  .logo { display: inline-flex; align-items: center; color: var(--ink); }
   .nav.is-overlay .logo { color: #fff; }
-  .logo-mark { width: 32px; height: 32px; display: grid; place-items: center; background: currentColor; border-radius: 50%; }
-  .logo-mark svg { width: 20px; height: 20px; color: var(--brand); }
-  .logo-text .name { font-family: 'Instrument Serif', serif; font-size: 1.4rem; line-height: 1; display: block; letter-spacing: -0.01em; }
-  .logo-text .sub { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; margin-top: 2px; display: block; font-family: 'DM Mono', monospace; }
+  .logo-img { height: 58px; width: auto; display: block; object-fit: contain; }
+  @media (max-width: 860px) { .logo-img { height: 46px; } }
   .nav-links { display: flex; gap: 32px; }
   .nav-links a { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink); opacity: 0.85; transition: opacity 0.2s; }
   .nav.is-overlay .nav-links a { color: #fff; }
@@ -313,11 +311,7 @@
 <nav class="nav is-overlay" id="siteNav">
   <div class="wrap nav-row">
     <a href="#top" class="logo" aria-label="Acosta Tree Removal and Landscaping home">
-      <div class="logo-mark"><svg><use href="#i-logo-tree"/></svg></div>
-      <div class="logo-text">
-        <span class="name">Acosta</span>
-        <span class="sub">Tree &amp; Landscaping</span>
-      </div>
+      <img class="logo-img" src="img/logo.jpg" alt="Acosta Tree Removal &amp; Landscaping LLC">
     </a>
     <div class="nav-links">
       <a href="#work">Our Work</a>
@@ -465,7 +459,7 @@
   <div class="wrap">
     <div class="founder-grid">
       <div class="founder-img">
-        <img src="img/tree.jpg" alt="Luis Acosta in full safety gear running a chainsaw high in a mature tree">
+        <img src="img/pruning.jpg" alt="Gloved hands making a careful cut on a juniper with hand pruners in morning light">
       </div>
       <div class="founder-text">
         <span class="mono mono-label">Meet Luis</span>
@@ -499,7 +493,7 @@
 <section class="alt-section reverse">
   <div class="wrap">
     <div class="alt-grid">
-      <div class="alt-img"><img src="img/wall.jpg" alt="Crafted natural-stone retaining wall with cut stone cap behind mature hedging"></div>
+      <div class="alt-img"><img src="img/flagstone.jpg" alt="Hand-laid flagstone walkway in warm golden-hour light"></div>
       <div class="alt-text">
         <span class="mono mono-label">The hardscape</span>
         <h2 class="display">And the <em>stonework</em> behind it.</h2>
@@ -511,7 +505,7 @@
 
 <!-- Together they're complete -->
 <section class="together">
-  <div class="together-bg"><img src="img/hero.jpg" alt=""></div>
+  <div class="together-bg"><img src="img/canopy.jpg" alt=""></div>
   <div class="wrap">
     <span class="mono mono-label">Together they're complete</span>
     <h2 class="display">The seamless integration of every part into <em>a spectacular finished look.</em></h2>
@@ -754,11 +748,7 @@
   <div class="wrap">
     <div class="foot-row">
       <a href="#top" class="logo">
-        <div class="logo-mark"><svg><use href="#i-logo-tree"/></svg></div>
-        <div class="logo-text">
-          <span class="name">Acosta</span>
-          <span class="sub">Tree Removal &amp; Landscaping LLC</span>
-        </div>
+        <img class="logo-img" src="img/logo.jpg" alt="Acosta Tree Removal &amp; Landscaping LLC">
       </a>
       <div class="foot-links">
         <a href="#work">Work</a>
